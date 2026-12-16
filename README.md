@@ -91,6 +91,14 @@
 
 `API 23개` · `앱 화면 14개` · `자동 테스트 231개 (서버 93 · 앱 138)`
 
+<table>
+<tr>
+<td align="center" width="33%"><img src="assets/routemon-home.png" width="210" alt="RouteMon 홈 화면"><br/><sub>머슬몬 성장 홈</sub></td>
+<td align="center" width="33%"><img src="assets/routemon-workout.png" width="210" alt="RouteMon 운동 기록 화면"><br/><sub>운동 세트 기록</sub></td>
+<td align="center" width="33%"><img src="assets/routemon-alternatives.png" width="210" alt="RouteMon 대체운동 추천 화면"><br/><sub>실시간 대체운동 추천</sub></td>
+</tr>
+</table>
+
 - 대체운동 점수와 EXP 정산 공식을 기획서대로 구현하고 공식마다 단위 테스트 배치
 - 같은 세션 ID를 다시 보내도 중복 정산하지 않는 멱등 운동 완료 API
 - 게스트 토큰으로 가입 없이 시작하고, 가입하면 JWT로 전환 (`ADR 0001`)
@@ -106,6 +114,13 @@
 
 미용·의료 레이저 수입사 (주)메디우스아이앤티의 AS 기록 서비스입니다. 현장 엔지니어는 휴대폰으로 그 자리에서 기록하고, 사무실에서는 PC로 조회·검색·리포트·통계를 봅니다. 장비 시리얼 하나로 전체 AS 이력을 추적할 수 있게 설계했습니다.
 
+<div align="center">
+  <img src="assets/medius-home.png" width="680" alt="메디우스 서비스 포털 화면"><br/>
+  <sub>개발용 가상 샘플 데이터 화면</sub>
+</div>
+
+<br/>
+
 - 접수번호(`MI-연도-순번`)는 UPSERT 한 문장으로 동시에 접수해도 중복 없이 발급하고, 같은 접수의 동시 수정은 `@Version` 낙관적 락으로 처리
 - QueryDSL 동적 검색, 장비·핸드피스 시리얼별 AS 이력으로 의료기기 추적성 확보
 - 모든 변경의 감사 로그(누가·언제·왜·전/후)와 내용 수정 시 변경 사유 입력 필수화
@@ -120,10 +135,45 @@
 
 ## 그 밖의 작업
 
-- **강남대 총동문회 「강남을 빛낸 동문 80인」 온라인 전시** (`2026.11–12 · 운영 중`, [knu-alumni80.vercel.app](https://knu-alumni80.vercel.app)): 개교 80주년 전시 사이트와 총동문회 포털 시연 페이지. 구글 시트를 원본으로 두고 GitHub Actions가 매시간 읽어 80명·열 이름·중복·사진 파일을 검증한 뒤, 바뀐 경우에만 커밋해 자동 배포. 두 페이지 데이터 불일치를 커밋 전에 잡는 점검 스크립트 구현. (`HTML/CSS/JS` `Python` `GitHub Actions` `Vercel`)
-- **AURA-X1 무안경 3D 홀로그램 광고** (`2026.11–12 · 디지털 미디어 기말`): 웹캠으로 관람자 얼굴 3D 위치를 추적해 비대칭 원근 투영(off-axis frustum)을 매 프레임 계산, 손 제스처로 헤드폰 9개 부품을 분해하고 악기를 연주하며 Python(MediaPipe)과 Processing을 UDP로 연결(웹캠 미연결 시 마우스 모드 자동 전환, 약 6,400줄). (`Processing 4 (P3D)` `Python` `OpenCV` `MediaPipe` `Gemini API`)
-- **코드 한입 (CodeBite)** (`2026.03–07 · 팀 프로젝트`, [Frontend 저장소](https://github.com/CodeBiteApp/frontend)): 4지선다·OX·단답·매칭 퀴즈로 CS 개념을 익히는 학습 앱. Kakao·GitHub·Google OAuth2 소셜 로그인, 팔로우·유저 검색·랭킹 API를 만들고 검색 결과의 팔로우 여부 조회에서 N+1 쿼리 제거. 상점·아이템·배너, 북마크, 푸시 알림을 서버부터 앱 화면까지 개발. (`Spring Boot 3` `Java 21` `Spring Security` `JWT` `JPA` `PostgreSQL` `Expo`)
-- **LectureInsight · 시험 대비 사이트** (`2026.12 · 개인`): 강의 교안 PDF와 녹취(STT)를 규칙 기반으로 교차 분석해 S~C 등급으로 분류하고 Streamlit 대시보드를 연결. 과목별 정리 페이지는 Vercel에 배포하며 원본 강의 자료 혼입 여부를 빌드 스크립트가 자체 점검. (`Python` `Streamlit` `Vercel`)
+<table>
+<tr>
+<td width="50%" valign="top">
+  <img src="assets/alumni80-og.jpg" width="100%" alt="강남을 빛낸 동문 80인 온라인 전시"><br/><br/>
+  <strong>강남대 총동문회 「강남을 빛낸 동문 80인」 온라인 전시</strong><br/>
+  <sub>2026.11–12 · 운영 중 · <a href="https://knu-alumni80.vercel.app">knu-alumni80.vercel.app</a></sub><br/><br/>
+  개교 80주년 전시 사이트와 총동문회 포털 시연 페이지. 구글 시트를 원본으로 두고 GitHub Actions가 매시간 읽어 80명·열 이름·중복·사진 파일을 검증한 뒤, 바뀐 경우에만 커밋해 자동 배포. 두 페이지 데이터 불일치를 커밋 전에 잡는 점검 스크립트 구현.<br/><br/>
+  <code>HTML/CSS/JS</code> <code>Python</code> <code>GitHub Actions</code> <code>Vercel</code>
+</td>
+<td width="50%" valign="top">
+  <img src="assets/aura-x1-poster.png" width="100%" alt="AURA-X1 무안경 3D 홀로그램 광고"><br/><br/>
+  <strong>AURA-X1 무안경 3D 홀로그램 광고</strong><br/>
+  <sub>2026.11–12 · 디지털 미디어 기말</sub><br/><br/>
+  웹캠으로 관람자 얼굴 3D 위치를 추적해 비대칭 원근 투영(off-axis frustum)을 매 프레임 계산, 손 제스처로 헤드폰 9개 부품을 분해하고 악기를 연주하며 Python(MediaPipe)과 Processing을 UDP로 연결(웹캠 미연결 시 마우스 모드 자동 전환, 약 6,400줄).<br/><br/>
+  <code>Processing 4 (P3D)</code> <code>Python</code> <code>OpenCV</code> <code>MediaPipe</code> <code>Gemini API</code>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top" align="center">
+  <img src="assets/codebite-map.png" width="220" alt="코드 한입 스테이지 맵"><br/><br/>
+  <div align="left">
+  <strong>코드 한입 (CodeBite)</strong><br/>
+  <sub>2026.03–07 · 팀 프로젝트 · <a href="https://github.com/CodeBiteApp/frontend">Frontend 저장소</a></sub><br/><br/>
+  4지선다·OX·단답·매칭 퀴즈로 CS 개념을 익히는 학습 앱. Kakao·GitHub·Google OAuth2 소셜 로그인, 팔로우·유저 검색·랭킹 API를 만들고 검색 결과의 팔로우 여부 조회에서 N+1 쿼리 제거. 상점·아이템·배너, 북마크, 푸시 알림을 서버부터 앱 화면까지 개발.<br/><br/>
+  <code>Spring Boot 3</code> <code>Java 21</code> <code>Spring Security</code> <code>JWT</code> <code>JPA</code> <code>PostgreSQL</code> <code>Expo</code>
+  </div>
+</td>
+<td width="50%" valign="top" align="center">
+  <img src="assets/lecture-insight.png" width="220" alt="LectureInsight 시험 대비 사이트"><br/><br/>
+  <div align="left">
+  <strong>LectureInsight · 시험 대비 사이트</strong><br/>
+  <sub>2026.12 · 개인</sub><br/><br/>
+  강의 교안 PDF와 녹취(STT)를 규칙 기반으로 교차 분석해 S~C 등급으로 분류하고 Streamlit 대시보드를 연결. 과목별 정리 페이지는 Vercel에 배포하며 원본 강의 자료 혼입 여부를 빌드 스크립트가 자체 점검.<br/><br/>
+  <code>Python</code> <code>Streamlit</code> <code>Vercel</code>
+  </div>
+</td>
+</tr>
+</table>
+
 - **Agent Graph · agent-rules** (`2026.11 · 개발 도구`): `Agent Graph`는 병렬 에이전트의 Run → 작업 → 워커 연결을 Orca 사이드바에 외부 라이브러리 없이 HTML/CSS와 SVG로 시각화(변환 로직 단위 테스트 포함). `agent-rules`는 여러 PC의 Claude Code·Antigravity 전역 규칙을 한 저장소로 관리하는 멱등 설치 스크립트. (`TypeScript` `SVG` `PowerShell` `Bash`)
 - **학습 웹앱 3종과 첫 프로젝트들** (`2025.10–2026.10`): `EXAM MASTER DOSSIER`(빌드 없는 정적 웹, 마크다운·KaTeX 렌더링·자동 채점), `Network Bite`·`TestPractice`(React·TypeScript 과목별 퀴즈·모의고사), `순환`·`Cafe_Reservation`(Spring Boot 4·JPA·SSR), `다이어리 리뷰`(Express·MongoDB·JWT 백엔드), `강남대 공지 크롤러`(강림이의 시작).
 
